@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Observation Log</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      background: #0e0e0e;
+      color: #e6e6e6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .hidden {
+      color: #0e0e0e;
+      user-select: none;
+    }
+    .note {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p id="header">Observation Log — Entry 01</p>
+
+    <p id="para1"></p>
+
+    <p id="para2"></p>
+
+    <p id="para3"></p>
+
+    <div class="note" id="note"></div>
+  </div>
+
+  <script>
+    const variants = {
+      header: [
+        "Observation Log — Entry 01",
+        "Observation Log — Entry 01",
+        "Observation Log — Entry 01"
+      ],
+      para1: [
+        "Subject reports a stable sense of identity when unobserved.",
+        "Subject reports a stable sense of identuty when unobserved.",
+        "Subject reports a stable sense of identitiy when unobserved."
+      ],
+      para2: [
+        "Disturbance increases when multiple observers are present.",
+        "Disturbance increasses when multiple observers are present.",
+        "Disturbance increases when multple observers are present."
+      ],
+      para3: [
+        "If you are reading this, interaction has already begun.",
+        "If you are reading this, interraction has already begun.",
+        "If you are reading this, interaction has alredy begun."
+      ],
+      note: [
+        "Note: Record integrity is within acceptable limits.",
+        "Note: Record integrety is within acceptable limits.",
+        "Note: Record integrity is within aceptable limits."
+      ]
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    document.getElementById("header").innerText = pick(variants.header);
+    document.getElementById("para1").innerHTML = pick(variants.para1) + " <span class='hidden'>unstable</span>";
+    document.getElementById("para2").innerText = pick(variants.para2);
+    document.getElementById("para3").innerText = pick(variants.para3);
+    document.getElementById("note").innerText = pick(variants.note);
+  </script>
+</body>
+</html>
